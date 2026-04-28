@@ -95,11 +95,28 @@ const GooglePlayBadge = ({ dark = false, t }) => (
 
 /* ---------- Sections ---------- */
 
+const Hamburger = ({ isOpen, onClick }) => (
+  <button type="button" className={`hamburger ${isOpen ? 'is-open' : ''}`} onClick={onClick} aria-label="Menu">
+    <span className="hamburger__line" />
+    <span className="hamburger__line" />
+    <span className="hamburger__line" />
+  </button>
+)
+
 const Nav = ({ t, lang, setLang, page, setPage }) => {
+  const [menuOpen, setMenuOpen] = useState(false)
+
   const goHome = (hash) => (e) => {
     e.preventDefault()
     setPage('home')
+    setMenuOpen(false)
     if (hash) setTimeout(() => { window.location.hash = hash }, 50)
+  }
+
+  const goPrivacy = (e) => {
+    e.preventDefault()
+    setPage('privacy')
+    setMenuOpen(false)
   }
 
   return (
@@ -109,24 +126,37 @@ const Nav = ({ t, lang, setLang, page, setPage }) => {
         <img src="/assets/logo.png" alt="" className="nav__logo" />
         <span className="nav__name">CogniKids</span>
       </a>
-      <nav className="nav__links">
-        <a href={page === 'home' ? '#games' : '#'} onClick={page !== 'home' ? goHome('#games') : undefined}>{t.nav.games}</a>
-        <a href={page === 'home' ? '#rewards' : '#'} onClick={page !== 'home' ? goHome('#rewards') : undefined}>{t.nav.rewards}</a>
-        <a href={page === 'home' ? '#parents' : '#'} onClick={page !== 'home' ? goHome('#parents') : undefined}>{t.nav.parents}</a>
-        <a href={page === 'home' ? '#download' : '#'} onClick={page !== 'home' ? goHome('#download') : undefined}>{t.nav.download}</a>
-        <a href="#" className="nav__privacy-link" onClick={(e) => { e.preventDefault(); setPage('privacy'); }}>{t.nav2.privacy}</a>
+      <nav className={`nav__links ${menuOpen ? 'is-open' : ''}`}>
+        <a href={page === 'home' ? '#games' : '#'} onClick={page !== 'home' ? goHome('#games') : () => setMenuOpen(false)}>{t.nav.games}</a>
+        <a href={page === 'home' ? '#rewards' : '#'} onClick={page !== 'home' ? goHome('#rewards') : () => setMenuOpen(false)}>{t.nav.rewards}</a>
+        <a href={page === 'home' ? '#parents' : '#'} onClick={page !== 'home' ? goHome('#parents') : () => setMenuOpen(false)}>{t.nav.parents}</a>
+        <a href={page === 'home' ? '#download' : '#'} onClick={page !== 'home' ? goHome('#download') : () => setMenuOpen(false)}>{t.nav.download}</a>
+        <a href="#" className="nav__privacy-link" onClick={goPrivacy}>{t.nav2.privacy}</a>
+        <div className="nav__mobile-actions">
+          <button
+            type="button"
+            className="langtoggle"
+            onClick={() => setLang(lang === 'en' ? 'tr' : 'en')}
+            aria-label="Change language"
+          >
+            <span className={`langtoggle__pill ${lang === 'en' ? 'is-active' : ''}`}>EN</span>
+            <span className={`langtoggle__pill ${lang === 'tr' ? 'is-active' : ''}`}>TR</span>
+          </button>
+          <a href={page === 'home' ? '#download' : '#'} className="nav__cta" onClick={page !== 'home' ? goHome('#download') : () => setMenuOpen(false)}>{t.nav.cta}</a>
+        </div>
       </nav>
       <div className="nav__right">
         <button
           type="button"
-          className="langtoggle"
+          className="langtoggle nav__desktop-lang"
           onClick={() => setLang(lang === 'en' ? 'tr' : 'en')}
           aria-label="Change language"
         >
           <span className={`langtoggle__pill ${lang === 'en' ? 'is-active' : ''}`}>EN</span>
           <span className={`langtoggle__pill ${lang === 'tr' ? 'is-active' : ''}`}>TR</span>
         </button>
-        <a href={page === 'home' ? '#download' : '#'} className="nav__cta" onClick={page !== 'home' ? goHome('#download') : undefined}>{t.nav.cta}</a>
+        <Hamburger isOpen={menuOpen} onClick={() => setMenuOpen(!menuOpen)} />
+        <a href={page === 'home' ? '#download' : '#'} className="nav__cta nav__desktop-cta" onClick={page !== 'home' ? goHome('#download') : undefined}>{t.nav.cta}</a>
       </div>
     </header>
     </div>
