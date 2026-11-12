@@ -63,8 +63,10 @@ const AppMockup = ({ t }) => (
 
 /* ---------- Store Badges (original placeholders) ---------- */
 
+const APP_STORE_URL = 'https://apps.apple.com/tr/app/cognikids/id6762844414?l=tr';
+
 const AppStoreBadge = ({ dark = false, t }) => (
-  <a href="#" className={`badge ${dark ? 'badge--dark' : 'badge--light'}`} aria-label={`${t.badges.appStoreSmall} ${t.badges.appStoreStrong}`}>
+  <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className={`badge ${dark ? 'badge--dark' : 'badge--light'}`} aria-label={`${t.badges.appStoreSmall} ${t.badges.appStoreStrong}`}>
     <span className="badge__icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="26" height="26">
         <circle cx="12" cy="12" r="11" fill="currentColor" opacity="0.12" />
@@ -190,7 +192,7 @@ const Hero = ({ t }) => (
         <p className="hero__sub">{t.hero.sub}</p>
         <div className="hero__ctas">
           <AppStoreBadge t={t} />
-          <GooglePlayBadge t={t} />
+          {/* <GooglePlayBadge t={t} /> */}
         </div>
         <div className="hero__trust">
           <div className="hero__avatars" aria-hidden="true">
@@ -397,7 +399,7 @@ const DownloadCTA = ({ t }) => (
 
       <div className="cta__badges">
         <AppStoreBadge dark t={t} />
-        <GooglePlayBadge dark t={t} />
+        {/* <GooglePlayBadge dark t={t} /> */}
       </div>
 
       <div className="cta__fine">
